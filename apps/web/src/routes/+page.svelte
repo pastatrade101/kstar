@@ -31,7 +31,11 @@
   secondary={home.hero.secondary}
   supportingLink={home.hero.supportingLink}
   stats={home.hero.stats}
-  photo="hero"
+  image={{
+    src: rap.images.team.crop.src,
+    srcset: `${rap.images.team.crop.small} 720w, ${rap.images.team.crop.src} 1200w`,
+    alt: rap.images.team.alt
+  }}
   titleAccent={home.hero.titleAccent}
   announcement={{ label: rap.spotlight.pill, short: rap.spotlight.pillShort, href: rap.href }}
   feature={{

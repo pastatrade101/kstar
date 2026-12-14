@@ -202,6 +202,32 @@
   </div>
 </section>
 
+<!-- ============ TEAM PHOTO ============ -->
+<section class="section pt-0">
+  <div class="container-k">
+    <SectionHeading eyebrow={e.team.eyebrow} title={e.team.title} />
+    <Reveal delay={100} class="mt-10">
+      <figure class="team-photo">
+        <img
+          src={e.images.team.src}
+          srcset={`${e.images.team.small} 960w, ${e.images.team.src} 1600w`}
+          sizes="(max-width: 1320px) 94vw, 1240px"
+          width={e.images.team.w}
+          height={e.images.team.h}
+          alt={e.images.team.alt}
+          loading="lazy"
+          decoding="async"
+          class="w-full"
+        />
+        <figcaption class="on-dark">
+          <span class="text-gold"><Icon name="mic" size={20} /></span>
+          <span class="text-base text-white md:text-lg">{e.team.caption}</span>
+        </figcaption>
+      </figure>
+    </Reveal>
+  </div>
+</section>
+
 <!-- ============ HOW TO TAKE PART ============ -->
 <section id="take-part" class="section section-band scroll-mt-24">
   <div class="container-k">
@@ -397,6 +423,29 @@
     border-radius: 14px;
     color: #fff;
     background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 140%);
+  }
+  .team-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid rgba(232, 184, 74, 0.3);
+    box-shadow: 0 30px 70px rgba(5, 12, 34, 0.4);
+  }
+  .team-photo figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 56px 28px 22px;
+    background: linear-gradient(180deg, rgba(5, 12, 34, 0) 0%, rgba(5, 12, 34, 0.9) 100%);
+  }
+  @media (max-width: 640px) {
+    .team-photo figcaption {
+      position: static;
+      padding: 16px 18px;
+      background: #0b1530;
+    }
   }
   .poster-frame {
     border-radius: 22px;

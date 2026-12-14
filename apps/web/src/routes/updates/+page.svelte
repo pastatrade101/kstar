@@ -44,6 +44,17 @@
         {#each visible as item, i}
           <Reveal delay={(i % 3) * 100}>
             <a href={item.href} class="feature-card block h-full">
+              {#if item.image}
+                <img
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  width="720"
+                  height="576"
+                  loading="lazy"
+                  decoding="async"
+                  class="mb-6 aspect-[5/4] w-full rounded-2xl object-cover"
+                />
+              {/if}
               <span class="p-title">{item.category}</span>
               <h3 class="text-2xl font-semibold text-fg">{item.title}</h3>
               <p class="mt-3 leading-relaxed">{item.excerpt}</p>

@@ -41,7 +41,17 @@ export const rap2026 = {
       h: 1339,
       alt: 'Official KSTAR Rap Competition 2026 poster: Shinda Shilingi Milioni 5, 18 Desemba 2026, Royal Ambassador Hotel (Nashera Hotel), Dodoma, washiriki miaka 18+'
     },
-    og: `${base}/og.jpg`
+    og: `${base}/og.jpg`,
+    /** Photo of the Kstar team with the event banner, supplied by Kstar (Dec 2026). */
+    team: {
+      src: `${base}/team-1600.webp`,
+      small: `${base}/team-960.webp`,
+      w: 1600,
+      h: 1200,
+      /** 5:4 crop that keeps all three people, for the home hero and cards. */
+      crop: { src: `${base}/team-5x4-1200.webp`, small: `${base}/team-5x4-720.webp` },
+      alt: 'Three members of the Kstar team holding KSTAR Rap Competition 2026 posters in front of the event banner'
+    }
   },
 
   hero: {
@@ -98,6 +108,13 @@ export const rap2026 = {
       { icon: 'megaphone', title: 'Be Heard', text: 'Get your voice and your story seen.' },
       { icon: 'trophy', title: 'Win', text: 'Compete for Shilingi Milioni 5.' }
     ]
+  },
+
+  team: {
+    eyebrow: 'Behind the Stage',
+    title: 'The Kstar Team Is Getting Dodoma Ready.',
+    caption:
+      'The Kstar team with the KSTAR Rap Competition 2026 banner: cash prizes and a development opportunity for Tanzania’s rappers.'
   },
 
   takePart: {
@@ -183,6 +200,10 @@ export const rap2026 = {
     date: '2026-12-14',
     excerpt:
       'Rappers aged 18+ compete in Dodoma on 18 December 2026 at Royal Ambassador Hotel (Nashera Hotel). Free entry.',
-    href: '/kstar-rap-2026'
+    href: '/kstar-rap-2026',
+    image: {
+      src: `${base}/team-5x4-720.webp`,
+      alt: 'Three members of the Kstar team holding KSTAR Rap Competition 2026 posters in front of the event banner'
+    }
   }
 };

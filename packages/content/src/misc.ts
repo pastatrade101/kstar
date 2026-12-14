@@ -65,6 +65,7 @@ export const updates = {
     date: string;
     excerpt: string;
     href: string;
+    image?: { src: string; alt: string };
   }[]
 };
 

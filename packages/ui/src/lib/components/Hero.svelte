@@ -17,7 +17,8 @@
     photo = undefined,
     titleAccent = '',
     announcement = undefined,
-    feature = undefined
+    feature = undefined,
+    image = undefined
   }: {
     eyebrow?: string;
     title?: string;
@@ -33,6 +34,8 @@
     announcement?: { label: string; short?: string; href: string };
     /** Floating card over the photo, e.g. the featured event. */
     feature?: { image: string; kicker: string; title: string; meta: string; href: string };
+    /** A real photo served from /static, used instead of `photo`. */
+    image?: { src: string; srcset?: string; alt: string; ratio?: string; position?: string };
   } = $props();
 
   const split = $derived.by(() => {
@@ -63,7 +66,7 @@
 
   <div class="container-k relative">
     <div class="grid items-center gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-7">
+      <div class={image ? 'lg:col-span-6' : 'lg:col-span-7'}>
         {#if announcement}
           <a href={announcement.href} class="hero-announce mb-6">
             <span class="nav-highlight-dot"></span>
@@ -101,24 +104,49 @@
         {/if}
       </div>
 
-      <div class="lg:col-span-5">
-        {#if photo}
-          <div class="relative mx-auto max-w-md">
+      <div class={image ? 'lg:col-span-6' : 'lg:col-span-5'}>
+        {#if photo || image}
+          <div class={`relative mx-auto ${image ? 'max-w-xl' : 'max-w-md'}`}>
             <span
               class="pointer-events-none absolute left-1/2 top-1/2 w-[135%] -translate-x-1/2 -translate-y-1/2 opacity-60"
             >
               <HeroArt />
             </span>
-            <Picture
-              {photo}
-              ratio="4/5"
-              rounded="rounded-4xl"
-              priority
-              sizes="(max-width: 992px) 88vw, 38vw"
-              class="relative border border-fg/10 shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
-            />
+            {#if image}
+              <figure
+                class="hero-photo relative overflow-hidden rounded-4xl border border-fg/10 shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
+                style={`aspect-ratio: ${(image.ratio ?? '5/4').replace('/', ' / ')};`}
+              >
+                <img
+                  src={image.src}
+                  srcset={image.srcset}
+                  sizes="(max-width: 992px) 92vw, 44vw"
+                  alt={image.alt}
+                  fetchpriority="high"
+                  decoding="async"
+                  class="size-full object-cover"
+                  style={`object-position: ${image.position ?? 'center'};`}
+                />
+                <span
+                  class="pointer-events-none absolute inset-0"
+                  style="background: linear-gradient(180deg, rgba(5, 12, 34, 0) 45%, rgba(5, 12, 34, 0.7) 100%);"
+                ></span>
+              </figure>
+            {:else if photo}
+              <Picture
+                {photo}
+                ratio="4/5"
+                rounded="rounded-4xl"
+                priority
+                sizes="(max-width: 992px) 88vw, 38vw"
+                class="relative border border-fg/10 shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
+              />
+            {/if}
             {#if feature}
-              <a href={feature.href} class="hero-feature animate-float">
+              <a
+                href={feature.href}
+                class={`hero-feature animate-float ${image ? 'is-photo' : ''}`}
+              >
                 <img src={feature.image} alt="" width="64" height="64" class="size-16 flex-none" />
                 <span class="min-w-0">
                   <span class="block text-[11px] font-bold tracking-[2px] text-gold uppercase">
@@ -139,7 +167,9 @@
     </div>
 
     {#if stats.length}
-      <div class="mt-16 grid gap-4 sm:grid-cols-3">
+      <div
+        class={`grid gap-4 sm:grid-cols-3 ${image && feature ? 'mt-12 sm:mt-32 lg:mt-28' : 'mt-16'}`}
+      >
         {#each stats as stat, i}
           <div class={`hero-stat flex items-center gap-4 px-6 py-6 ${i === 1 ? 'is-accent' : ''}`}>
             <span class="text-4xl font-bold text-fg">
@@ -183,7 +213,7 @@
   .hero-feature {
     position: absolute;
     left: -28px;
-    bottom: 36px;
+    bottom: -32px;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -195,12 +225,23 @@
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(10px);
   }
+  .hero-feature.is-photo {
+    left: 24px;
+    bottom: -88px;
+  }
   @media (max-width: 640px) {
     .hero-feature {
       left: 12px;
       right: 12px;
       bottom: 12px;
       max-width: none;
+    }
+    .hero-feature.is-photo {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      margin-top: 16px;
     }
   }
   .hero-stat {
