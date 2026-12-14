@@ -40,6 +40,13 @@
   --light-text: #606060;
   --light-border: #e3e9f5;
 
+  /* EVENT GOLD (KSTAR Rap Competition) */
+  --gold: #e8b84a;
+  --gold-light: #fce086;
+  --gold-dark: #c08b2c;
+  --gold-text: #f2c75c; /* gold that reads as text on the active canvas */
+  --grad-gold: linear-gradient(180deg, #fce086 0%, #e8b84a 48%, #c08b2c 82%, #e6b854 100%);
+
   /* ORGANIZATION ACCENTS */
   --accent-foundation: #f5a524;
   --accent-data: #17b6c7;
@@ -66,6 +73,7 @@
   --panel-shadow: 0 18px 40px rgba(14, 27, 65, 0.07);
   --primary-light: #24499c;
   --accent-light: #c6112f;
+  --gold-text: #9a6a12;
   --grad-canvas: linear-gradient(180deg, #ffffff 0%, #f4f7fc 45%, #eef3fb 100%);
 
   --color-fg: #0e1b41;
@@ -73,6 +81,7 @@
   --color-bodybg: #f4f7fc;
   --color-primarylight: #24499c;
   --color-accentlight: #c6112f;
+  --color-gold: #9a6a12;
 }
 
 /* Panels that stay dark whatever the theme (hero bands, footer, photo cards). */
@@ -86,11 +95,13 @@
   --panel-shadow: none;
   --primary-light: #5b8af0;
   --accent-light: #f0364f;
+  --gold-text: #f2c75c;
 
   --color-fg: #ffffff;
   --color-muted: #a5b3d1;
   --color-primarylight: #5b8af0;
   --color-accentlight: #f0364f;
+  --color-gold: #f2c75c;
   color: var(--muted);
 }
 
@@ -118,6 +129,9 @@
   --color-lightbg: var(--light-bg);
   --color-lighttext: var(--light-text);
   --color-lightborder: var(--light-border);
+
+  --color-gold: var(--gold-text);
+  --color-goldraw: var(--gold);
 
   --color-foundation: var(--accent-foundation);
   --color-data: var(--accent-data);
@@ -166,6 +180,37 @@
   --animate-marquee: marquee 28s linear infinite;
   --animate-to-top: to-top-from-bottom 0.8s ease 0s 1 normal forwards running;
   --animate-to-right: to-right-from-left 0.5s forwards;
+  --animate-float: float-y 6s ease-in-out infinite;
+  --animate-beam: beam-sway 9s ease-in-out infinite alternate;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes beam-sway {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 184, 74, 0.7);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(232, 184, 74, 0);
+  }
 }
 
 @keyframes rotate-slow {
@@ -800,4 +845,172 @@
   --color-primarylight: #5fe0ec;
   --color-accent: var(--accent-data);
   --color-accentlight: #5fe0ec;
+}
+
+@layer components {
+  /* ---------- featured event (KSTAR Rap Competition) ---------- */
+  .text-gold-grad {
+    background: var(--grad-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-accent-grad {
+    background: linear-gradient(100deg, #8fb0ff 0%, #5b8af0 38%, #f0364f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  :root[data-theme='light'] .text-accent-grad {
+    background-image: linear-gradient(100deg, #1a3b8f 0%, #24499c 40%, #c6112f 100%);
+  }
+  :root[data-theme='light'] .on-dark .text-accent-grad {
+    background-image: linear-gradient(100deg, #8fb0ff 0%, #5b8af0 38%, #f0364f 100%);
+  }
+
+  /* Gold brush banner behind "SHINDA" — echoes the poster without an image. */
+  .gold-band {
+    position: relative;
+    display: inline-block;
+    padding: 0.08em 0.42em 0.12em;
+    color: #0b1530;
+    isolation: isolate;
+  }
+  .gold-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--grad-gold);
+    clip-path: polygon(2% 8%, 100% 0, 98% 92%, 0 100%);
+    box-shadow: 0 10px 30px rgba(232, 184, 74, 0.35);
+  }
+
+  .red-tag {
+    display: inline-block;
+    padding: 0.45em 1.1em;
+    background: #c9412a;
+    color: #fff;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
+  }
+
+  /* Stage light beams for dark event bands. */
+  .stage-beams {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .stage-beams span {
+    position: absolute;
+    top: -10%;
+    width: 22%;
+    height: 130%;
+    transform-origin: 50% 0;
+    background: linear-gradient(180deg, rgba(160, 190, 255, 0.28) 0%, rgba(160, 190, 255, 0) 78%);
+    clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+    filter: blur(6px);
+    animation: var(--animate-beam);
+  }
+  .stage-beams span:nth-child(2) {
+    animation-duration: 11s;
+    animation-delay: -4s;
+    background: linear-gradient(180deg, rgba(252, 224, 134, 0.22) 0%, rgba(252, 224, 134, 0) 75%);
+  }
+  .stage-beams span:nth-child(3) {
+    animation-duration: 13s;
+    animation-delay: -7s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage-beams span,
+    .animate-float,
+    .animate-rotate-slow {
+      animation: none !important;
+    }
+  }
+
+  /* Countdown tiles */
+  .count-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 18px 10px 14px;
+    border-radius: var(--radius-2xl);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    border: 1px solid rgba(232, 184, 74, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .count-num {
+    font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+  .count-label {
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold-text);
+  }
+
+  /* Highlighted nav item (featured event) */
+  .nav-highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #0b1530;
+    background: var(--grad-gold);
+    box-shadow: 0 6px 18px rgba(232, 184, 74, 0.28);
+  }
+  .nav-highlight:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  .nav-highlight-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #c6112f;
+    animation: pulse-ring 1.8s ease-out infinite;
+    flex: none;
+  }
+
+  /* Subtle alternate band to break up long dark pages. */
+  .section-band {
+    background:
+      radial-gradient(
+        60% 80% at 100% 0%,
+        color-mix(in srgb, var(--primary) 14%, transparent) 0%,
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        var(--surface) 0%,
+        color-mix(in srgb, var(--surface) 40%, transparent) 100%
+      );
+    border-block: 1px solid var(--border);
+  }
+
+  .gold-ring {
+    border: 1px solid rgba(232, 184, 74, 0.35);
+  }
 }

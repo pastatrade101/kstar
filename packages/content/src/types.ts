@@ -12,6 +12,8 @@ export type NavItem = {
   label: string;
   href: string;
   children?: NavItem[];
+  /** Render as a highlighted pill (used for a featured event). */
+  highlight?: boolean;
 };
 
 /** Eyebrow + title + optional lead — the heading unit used across every section. */

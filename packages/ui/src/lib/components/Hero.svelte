@@ -14,7 +14,10 @@
     secondary = undefined,
     supportingLink = undefined,
     stats = [] as { value: number; suffix?: string; label: string }[],
-    photo = undefined
+    photo = undefined,
+    titleAccent = '',
+    announcement = undefined,
+    feature = undefined
   }: {
     eyebrow?: string;
     title?: string;
@@ -24,7 +27,20 @@
     supportingLink?: { label: string; href: string };
     stats?: { value: number; suffix?: string; label: string }[];
     photo?: PhotoName | Photo;
+    /** Ending of `title` to paint with the brand gradient, e.g. "Possibility." */
+    titleAccent?: string;
+    /** Small pill above the eyebrow that points to a featured page. */
+    announcement?: { label: string; short?: string; href: string };
+    /** Floating card over the photo, e.g. the featured event. */
+    feature?: { image: string; kicker: string; title: string; meta: string; href: string };
   } = $props();
+
+  const split = $derived.by(() => {
+    if (titleAccent && title.endsWith(titleAccent)) {
+      return { lead: title.slice(0, title.length - titleAccent.length), accent: titleAccent };
+    }
+    return { lead: title, accent: '' };
+  });
 </script>
 
 <!-- Full-bleed band: the fixed header floats over it. -->
@@ -40,9 +56,22 @@
     style="background-image: linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 84px 84px;"
   ></div>
 
+  <div class="stage-beams opacity-60" aria-hidden="true">
+    <span style="left:58%"></span>
+    <span style="left:76%"></span>
+  </div>
+
   <div class="container-k relative">
     <div class="grid items-center gap-12 lg:grid-cols-12">
       <div class="lg:col-span-7">
+        {#if announcement}
+          <a href={announcement.href} class="hero-announce mb-6">
+            <span class="nav-highlight-dot"></span>
+            <span class="hidden sm:inline">{announcement.label}</span>
+            <span class="sm:hidden">{announcement.short ?? announcement.label}</span>
+            <Icon name="arrow" size={16} />
+          </a>
+        {/if}
         {#if eyebrow}
           <span
             class="panel-glass inline-flex rounded-2lg px-4 py-2 text-[13px] font-bold uppercase tracking-[3px] text-primarylight"
@@ -50,7 +79,9 @@
             {eyebrow}
           </span>
         {/if}
-        <h1 class="headline-xl mt-6 text-fg">{title}</h1>
+        <h1 class="headline-xl hero-title mt-6 text-fg">
+          {split.lead}{#if split.accent}<span class="text-accent-grad">{split.accent}</span>{/if}
+        </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">{text}</p>
 
         <div class="mt-10 flex flex-wrap items-center gap-4">
@@ -86,6 +117,20 @@
               sizes="(max-width: 992px) 88vw, 38vw"
               class="relative border border-fg/10 shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
             />
+            {#if feature}
+              <a href={feature.href} class="hero-feature animate-float">
+                <img src={feature.image} alt="" width="64" height="64" class="size-16 flex-none" />
+                <span class="min-w-0">
+                  <span class="block text-[11px] font-bold tracking-[2px] text-gold uppercase">
+                    {feature.kicker}
+                  </span>
+                  <span class="mt-0.5 block font-bold leading-tight text-white"
+                    >{feature.title}</span
+                  >
+                  <span class="mt-1 block text-sm text-[#c7d2ea]">{feature.meta}</span>
+                </span>
+              </a>
+            {/if}
           </div>
         {:else}
           <HeroArt class="mx-auto max-w-md" />
@@ -94,13 +139,9 @@
     </div>
 
     {#if stats.length}
-      <div class="mt-14 grid gap-px overflow-hidden rounded-2xl sm:grid-cols-3">
+      <div class="mt-16 grid gap-4 sm:grid-cols-3">
         {#each stats as stat, i}
-          <div
-            class={`flex items-center gap-4 px-6 py-6 ${
-              i === 1 ? 'bg-accent text-fg' : 'panel-glass'
-            }`}
-          >
+          <div class={`hero-stat flex items-center gap-4 px-6 py-6 ${i === 1 ? 'is-accent' : ''}`}>
             <span class="text-4xl font-bold text-fg">
               <Counter value={stat.value} suffix={stat.suffix ?? ''} />
             </span>
@@ -113,3 +154,64 @@
     {/if}
   </div>
 </section>
+
+<style>
+  .hero-title {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .hero-announce {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fce086;
+    background: rgba(232, 184, 74, 0.1);
+    border: 1px solid rgba(232, 184, 74, 0.4);
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+  .hero-announce:hover {
+    background: rgba(232, 184, 74, 0.18);
+    transform: translateY(-1px);
+  }
+  .hero-feature {
+    position: absolute;
+    left: -28px;
+    bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 300px;
+    padding: 14px 18px 14px 14px;
+    border-radius: 20px;
+    background: rgba(11, 21, 48, 0.82);
+    border: 1px solid rgba(232, 184, 74, 0.45);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+  }
+  @media (max-width: 640px) {
+    .hero-feature {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: none;
+    }
+  }
+  .hero-stat {
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+  }
+  .hero-stat.is-accent {
+    background: linear-gradient(135deg, #c6112f 0%, #8e0d27 100%);
+    border-color: transparent;
+    box-shadow: 0 20px 40px rgba(198, 17, 47, 0.3);
+  }
+</style>

@@ -32,16 +32,22 @@ Node 20+ and npm workspaces (no pnpm/yarn needed).
 
 ## The theme core
 
-`packages/ui/src/lib/styles/theme.css` is the single source of truth, merging the two templates:
+`packages/ui/src/lib/styles/theme.css` is the single source of truth. The site is dark by
+default (a light theme is one click away in the header) and uses the Kstar brand colours:
 
-| From **Plexify** (consulting/agency Tailwind template)                                 | From **PRIVA** (insurance template)                                       |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Deep-green canvas `#001F17`, secondary `#1B4C40`, lime primary `#B3E719`               | Eyebrow `.p-title` (uppercase, 3px tracking) + `.small-border` accent bar |
-| Tailwind v4 `@theme` token block (colours, type scale, radii, breakpoints, animations) | `.mask` / `.cover` photo cards that reveal body copy on hover             |
-| Pill `.btn` with a circular icon capsule, four variants                                | Counters (`Counter.svelte`) and the numbered step timeline (`.step-line`) |
-| Rounded `rounded-4xl` section panels, `.panel-glass` backdrop-blur chips               | Warm accent `#FA6A2E`, reused as the Kstar Malezi Foundation accent       |
-| Vertical social rail, marquee strip, display type scale                                | Section rhythm and the heading → border → lead ordering                   |
-| Red Hat Display                                                                        | Red Hat Display (both templates ship it)                                  |
+| Token                                   | Value                          | Used for                                              |
+| --------------------------------------- | ------------------------------ | ----------------------------------------------------- |
+| `--body-bg` / `--band-dark`             | `#050c22` / `#081235`          | Deep navy canvas and full-bleed bands                 |
+| `--secondary`                           | `#12224f`                      | Navy surfaces and panels                              |
+| `--primary` / `--primary-light`         | `#1a3b8f` / `#5b8af0`          | Deep blue fills, buttons, brand mark; light blue text |
+| `--accent`                              | `#c6112f`                      | Brand red: eyebrows, highlights, key calls to action  |
+| `--gold` / `--grad-gold`                | `#e8b84a`, `#fce086 → #c08b2c` | Event gold for the KSTAR Rap Competition              |
+| `--accent-foundation` / `--accent-data` | `#f5a524` / `#17b6c7`          | Kstar Malezi Foundation and ClickData Tanzania        |
+
+Shared building blocks: the pill `.btn` with a circular icon capsule (four variants), eyebrow
+`.p-title` + `.small-border`, `.panel` / `.panel-glass`, photo `MaskCard`s, `Counter`,
+`Countdown`, the numbered `.step-line` timeline, `.section-band` for alternating sections, and
+`.stage-beams` for the animated stage lights on event bands. Font: Red Hat Display.
 
 Per-organization accents are a data attribute, not a second theme:
 
@@ -81,7 +87,16 @@ them (trim to bounding box → square canvases at 512/192/180/32/16).
 /what-we-do/creativity   /updates                    /contact           (form action)
 /what-we-do/sports       /privacy-policy             /sitemap.xml
 /what-we-do/music        /terms-of-use               + 404 page
+/kstar-rap-2026          (KSTAR Rap Competition 2026 event page)
 ```
+
+### Event page
+
+`/kstar-rap-2026` reads every line from `packages/content/src/events.ts` (`events.rap2026`).
+Lines marked `PLACEHOLDER` (start time, registration details) are facts that were not on the
+official poster; update them there. Event artwork (logo lockup, emblem, poster, 1200×630 share
+image) lives in `apps/web/static/events/kstar-rap-2026/`. The home page shows the event in the
+hero pill, the floating card and the featured-event band (`apps/web/src/lib/EventSpotlight.svelte`).
 
 ## Forms
 
@@ -118,6 +133,30 @@ again.") with the submitted values preserved — nothing is silently swallowed.
 
 `/get-involved` still logs its submission to the server console; point it at the same helper when
 you want those going to an inbox too.
+
+## Deployment
+
+The site runs on the **makutano** server as the `kstar-server` container (Docker, `adapter-node`,
+port 3000) behind Caddy on the external `makutano-net` network. `WEB3FORMS_ACCESS_KEY` lives in
+a `.env` file next to `docker-compose.yml` on the server and is never committed.
+
+Manual deploy, on the server in the repo folder:
+
+```bash
+git pull && docker compose up -d --build
+```
+
+Automatic deploy: `.github/workflows/deploy.yml` runs that same command over SSH on every push
+to `main` (and on demand from the Actions tab). Add these repository secrets under
+**Settings → Secrets and variables → Actions**:
+
+| Secret             | Value                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| `MAKUTANO_HOST`    | Server hostname or IP                                                                         |
+| `MAKUTANO_USER`    | SSH user that owns the checkout and can run `docker compose`                                  |
+| `MAKUTANO_SSH_KEY` | Private key of a deploy key pair whose public half is in that user's `~/.ssh/authorized_keys` |
+| `MAKUTANO_APP_DIR` | Absolute path of the repo checkout on the server                                              |
+| `MAKUTANO_PORT`    | Optional, SSH port if not 22                                                                  |
 
 ## Before launch
 

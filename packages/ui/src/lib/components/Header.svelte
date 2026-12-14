@@ -69,9 +69,10 @@
             <li class="group relative">
               <a
                 href={item.href}
-                class="nav-link"
+                class={item.highlight ? 'nav-highlight' : 'nav-link'}
                 aria-current={isActive(item) ? 'page' : undefined}
               >
+                {#if item.highlight}<span class="nav-highlight-dot" aria-hidden="true"></span>{/if}
                 {item.label}
                 {#if item.children}
                   <Icon
@@ -164,9 +165,12 @@
           <div class="flex items-center justify-between">
             <a
               href={item.href}
-              class="block py-3 text-lg font-medium text-fg transition-colors hover:text-primarylight"
+              class={item.highlight
+                ? 'flex items-center gap-2.5 py-3 text-lg font-semibold text-gold transition-colors hover:text-fg'
+                : 'block py-3 text-lg font-medium text-fg transition-colors hover:text-primarylight'}
               aria-current={isActive(item) ? 'page' : undefined}
             >
+              {#if item.highlight}<span class="nav-highlight-dot" aria-hidden="true"></span>{/if}
               {item.label}
             </a>
             {#if item.children}

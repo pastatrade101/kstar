@@ -20,3 +20,4 @@ export { default as SectionHeading } from './components/SectionHeading.svelte';
 export { default as Seo } from './components/Seo.svelte';
 export { default as ThemeToggle } from './components/ThemeToggle.svelte';
 export { default as StepList } from './components/StepList.svelte';
+export { default as Countdown } from './components/Countdown.svelte';

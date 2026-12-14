@@ -1,0 +1,53 @@
+name: Deploy to makutano
+
+# Rebuilds the kstar-server container on the makutano server whenever main changes.
+# Secrets (Settings → Secrets and variables → Actions):
+#   MAKUTANO_HOST, MAKUTANO_USER, MAKUTANO_SSH_KEY, MAKUTANO_APP_DIR, optional MAKUTANO_PORT.
+# WEB3FORMS_ACCESS_KEY stays in the server's .env file and is never part of this workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-makutano
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build and type-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+  deploy:
+    name: Deploy
+    needs: check
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Pull and rebuild on makutano
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.MAKUTANO_HOST }}
+          username: ${{ secrets.MAKUTANO_USER }}
+          key: ${{ secrets.MAKUTANO_SSH_KEY }}
+          port: ${{ secrets.MAKUTANO_PORT || 22 }}
+          command_timeout: 20m
+          script: |
+            set -e
+            cd "${{ secrets.MAKUTANO_APP_DIR }}"
+            git pull --ff-only
+            docker compose up -d --build
+            docker image prune -f

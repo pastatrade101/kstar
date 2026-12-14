@@ -11,3 +11,4 @@ export * as careers from './careers';
 export * as getInvolved from './get-involved';
 export * as contact from './contact';
 export { partner, updates, privacy, terms } from './misc';
+export * as events from './events';

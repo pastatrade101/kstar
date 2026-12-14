@@ -14,7 +14,10 @@
     SectionHeading,
     Seo
   } from '@kstar/ui';
-  import { home, organizations, photos, site, unsplash } from '@kstar/content';
+  import { events, home, organizations, photos, site, unsplash } from '@kstar/content';
+  import EventSpotlight from '$lib/EventSpotlight.svelte';
+
+  const rap = events.rap2026;
 </script>
 
 <Seo title={home.seo.title} description={home.seo.description} />
@@ -29,7 +32,19 @@
   supportingLink={home.hero.supportingLink}
   stats={home.hero.stats}
   photo="hero"
+  titleAccent={home.hero.titleAccent}
+  announcement={{ label: rap.spotlight.pill, short: rap.spotlight.pillShort, href: rap.href }}
+  feature={{
+    image: rap.images.emblem.small,
+    kicker: rap.spotlight.eyebrow,
+    title: rap.name,
+    meta: rap.spotlight.meta,
+    href: rap.href
+  }}
 />
+
+<!-- Featured event -->
+<EventSpotlight />
 
 <!-- 03. Short brand introduction -->
 <section class="section">
@@ -98,7 +113,7 @@
 </section>
 
 <!-- 05. Departments -->
-<section class="section">
+<section class="section section-band">
   <div class="container-k">
     <SectionHeading
       eyebrow={home.departments.eyebrow}
@@ -218,7 +233,7 @@
 </section>
 
 <!-- 09. Values -->
-<section class="section">
+<section class="section section-band">
   <div class="container-k">
     <SectionHeading eyebrow={home.values.eyebrow} title={home.values.title} align="center" />
     <div class="counter-list mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -261,12 +276,14 @@
         ></div>
         <div class="relative mx-auto max-w-3xl">
           <span class="p-title">{home.impact.eyebrow}</span>
-          <h2 class="headline-lg">{home.impact.title}</h2>
+          <h2 class="headline-lg text-white">{home.impact.title}</h2>
           <span class="small-border"></span>
           {#each home.impact.paragraphs as paragraph}
             <p class="mt-4 text-lg leading-relaxed first:mt-0">{paragraph}</p>
           {/each}
-          <p class="mt-6 text-2xl font-semibold text-primarylight">{home.impact.highlight}</p>
+          <p class="text-accent-grad mt-8 text-3xl leading-snug font-bold md:text-4xl">
+            {home.impact.highlight}
+          </p>
         </div>
       </div>
     </Reveal>
@@ -287,7 +304,7 @@
   <div class="container-k">
     <Reveal>
       <div
-        class="on-dark flex flex-col items-center justify-between gap-8 rounded-4xl bg-primary px-8 py-12 lg:flex-row lg:px-16"
+        class="on-dark contact-cta relative flex flex-col items-center justify-between gap-8 overflow-hidden rounded-4xl px-8 py-12 lg:flex-row lg:px-16"
       >
         <div class="max-w-xl">
           <span class="p-title !text-fg/70">{home.contactCta.eyebrow}</span>
@@ -299,3 +316,13 @@
     </Reveal>
   </div>
 </section>
+
+<style>
+  .contact-cta {
+    background:
+      radial-gradient(60% 120% at 100% 0%, rgba(198, 17, 47, 0.55) 0%, rgba(198, 17, 47, 0) 60%),
+      radial-gradient(60% 120% at 0% 100%, rgba(91, 138, 240, 0.35) 0%, rgba(91, 138, 240, 0) 60%),
+      linear-gradient(120deg, #1a3b8f 0%, #12224f 100%);
+    box-shadow: 0 30px 70px rgba(26, 59, 143, 0.35);
+  }
+</style>

@@ -44,7 +44,8 @@ export const nav: NavItem[] = [
     ]
   },
   { label: 'Careers', href: '/careers' },
-  { label: 'Contact', href: '/contact' }
+  { label: 'Contact', href: '/contact' },
+  { label: 'Rap 2026', href: '/kstar-rap-2026', highlight: true }
 ];
 
 export const primaryCta = { label: 'Get Involved', href: '/get-involved' };

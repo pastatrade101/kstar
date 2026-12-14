@@ -6,6 +6,7 @@ const ORIGIN = 'https://kstar.co.tz';
 
 const paths = [
   '/',
+  '/kstar-rap-2026',
   '/about',
   '/what-we-do',
   ...whatWeDo.departments.map((d) => `/what-we-do/${d.slug}`),

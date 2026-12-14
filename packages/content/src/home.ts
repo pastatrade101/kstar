@@ -9,6 +9,8 @@ export const seo: Seo = {
 export const hero = {
   eyebrow: 'Kstar International',
   title: 'Turning Passion Into Possibility.',
+  /** Ending of the title painted with the brand gradient. */
+  titleAccent: 'Possibility.',
   text: 'Kstar International is a platform for creativity, talent, sports, ideas and innovation — connecting people with opportunities to learn, grow, collaborate and make an impact.',
   primary: { label: 'Explore Kstar', href: '/what-we-do' },
   secondary: { label: 'Get Involved', href: '/get-involved' },

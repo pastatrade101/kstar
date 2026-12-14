@@ -1,4 +1,5 @@
 import type { Seo } from './types';
+import { rap2026 } from './events';
 
 export const partner = {
   seo: {
@@ -58,7 +59,7 @@ export const updates = {
   ],
   empty:
     'There are no published updates yet. Follow our official channels or check this page again for news, events and opportunities.',
-  items: [] as {
+  items: [rap2026.update] as {
     title: string;
     category: string;
     date: string;
