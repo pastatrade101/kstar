@@ -1,7 +1,7 @@
 <script lang="ts">
   let {
     href = '/',
-    src = '/logo.png',
+    src = '/logo.webp',
     label = 'Kstar (T) Group',
     tagline = 'Turn Your Desires Into Reality',
     showTagline = true,

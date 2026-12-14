@@ -21,10 +21,12 @@ ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3000
 
-# adapter-node emits a self-contained server in apps/web/build.
+# adapter-node emits a self-contained server in apps/web/build; server.js wraps
+# it to add cache headers for static files.
 COPY --from=build /repo/apps/web/build ./build
+COPY --from=build /repo/apps/web/server.js ./server.js
 COPY --from=build /repo/apps/web/package.json ./package.json
 
 USER node
 EXPOSE 3000
-CMD ["node", "build/index.js"]
+CMD ["node", "server.js"]
