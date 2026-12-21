@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EventUpdate from '$lib/EventUpdate.svelte';
   import { Button, Countdown, Icon, Reveal, SectionHeading, Seo, StepList } from '@kstar/ui';
   import { events } from '@kstar/content';
 
@@ -130,6 +131,8 @@
     </ul>
   </div>
 </section>
+
+<EventUpdate />
 
 <!-- ============ COUNTDOWN ============ -->
 <section class="on-dark relative overflow-hidden bg-band py-16 md:py-20">

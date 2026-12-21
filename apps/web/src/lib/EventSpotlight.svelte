@@ -26,16 +26,19 @@
     <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
       <Reveal class="lg:col-span-5">
         <a href={e.spotlight.cta.href} class="block" aria-label={e.spotlight.cta.label}>
-          <img
-            src={e.images.lockup.small}
-            srcset={`${e.images.lockup.small} 640w, ${e.images.lockup.src} 1200w`}
-            sizes="(max-width: 1024px) 80vw, 36vw"
-            width={e.images.lockup.w}
-            height={e.images.lockup.h}
-            alt={e.name}
-            loading="lazy"
-            class="spot-lockup mx-auto w-full max-w-[460px]"
-          />
+          <figure class="spot-photo mx-auto w-full max-w-[520px]">
+            <img
+              src={e.images.update[0].small}
+              srcset={`${e.images.update[0].small} 800w, ${e.images.update[0].src} 1400w`}
+              sizes="(max-width: 1024px) 86vw, 40vw"
+              width={e.images.update[0].w}
+              height={e.images.update[0].h}
+              alt={e.images.update[0].alt}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{e.spotlight.photoCaption}</figcaption>
+          </figure>
         </a>
       </Reveal>
 
@@ -78,18 +81,39 @@
 </section>
 
 <style>
+  .spot-photo {
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .spot-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .spot-photo:hover img {
+    transform: scale(1.03);
+  }
+
+  .spot-photo figcaption {
+    padding: 12px 18px 16px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
   .spotlight {
     background:
       radial-gradient(60% 70% at 20% 40%, rgba(43, 102, 166, 0.45) 0%, rgba(43, 102, 166, 0) 70%),
       radial-gradient(50% 60% at 100% 100%, rgba(198, 17, 47, 0.25) 0%, rgba(198, 17, 47, 0) 70%),
       linear-gradient(180deg, #0b1530 0%, #050c22 100%);
     border-block: 1px solid rgba(232, 184, 74, 0.22);
-  }
-  .spot-lockup {
-    filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.6));
-    transition: transform 0.4s ease;
-  }
-  .spot-lockup:hover {
-    transform: scale(1.02) rotate(-1deg);
   }
 </style>
