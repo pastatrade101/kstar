@@ -241,7 +241,7 @@ export const rap2026 = {
     pillShort: 'KSTAR Rap 2026',
     eyebrow: 'Event Update',
     /** One-line strip under the home-page photo. */
-    photoCaption: 'Washindi wa Kstar Rap Competition 2026 · Dodoma',
+    photoCaption: 'Meza kuu · Kstar Rap Competition 2026, Dodoma',
     title: 'KSTAR Rap Competition 2026',
     text: 'Ten winners took the stage on Friday, 18 December 2026 at Royal Ambassador Hotel (Nashera Hotel), Dodoma, with a TSh 5 million prize on the line.',
     meta: '18 Dec 2026 · Dodoma · 10 washindi',

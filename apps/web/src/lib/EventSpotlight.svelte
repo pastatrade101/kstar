@@ -28,12 +28,12 @@
         <a href={e.spotlight.cta.href} class="block" aria-label={e.spotlight.cta.label}>
           <figure class="spot-photo mx-auto w-full max-w-[520px]">
             <img
-              src={e.images.update[0].small}
-              srcset={`${e.images.update[0].small} 800w, ${e.images.update[0].src} 1400w`}
+              src={e.images.update[3].small}
+              srcset={`${e.images.update[3].small} 800w, ${e.images.update[3].src} 1400w`}
               sizes="(max-width: 1024px) 86vw, 40vw"
-              width={e.images.update[0].w}
-              height={e.images.update[0].h}
-              alt={e.images.update[0].alt}
+              width={e.images.update[3].w}
+              height={e.images.update[3].h}
+              alt={e.images.update[3].alt}
               loading="lazy"
               decoding="async"
             />
