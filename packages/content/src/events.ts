@@ -86,6 +86,34 @@ export const rap2026 = {
         w: 1400,
         h: 933,
         alt: 'Meza kuu ya Kstar Rap Competition 2026, Dodoma'
+      },
+      {
+        src: `${base}/van-1-1400.webp`,
+        small: `${base}/van-1-800.webp`,
+        w: 1400,
+        h: 1867,
+        alt: 'Gari lenye nembo ya Kstar Rap Competition 2026 nyuma'
+      },
+      {
+        src: `${base}/van-2-1400.webp`,
+        small: `${base}/van-2-800.webp`,
+        w: 1400,
+        h: 1867,
+        alt: 'Nembo ya Kstar Rap Competition 2026 ubavuni mwa gari'
+      },
+      {
+        src: `${base}/van-3-1400.webp`,
+        small: `${base}/van-3-800.webp`,
+        w: 1400,
+        h: 1867,
+        alt: 'Gari lenye nembo ya Kstar Rap Competition 2026, mtazamo wa nyuma'
+      },
+      {
+        src: `${base}/van-4-1400.webp`,
+        small: `${base}/van-4-800.webp`,
+        w: 1400,
+        h: 1050,
+        alt: 'Gari rasmi lenye nembo ya Kstar Rap Competition 2026'
       }
     ],
     /** Photo of the Kstar team with the event banner, supplied by Kstar (Dec 2026). */
@@ -122,8 +150,14 @@ export const rap2026 = {
     eyebrow: 'Event update',
     title: 'Shindano Lilifanyika.',
     text: 'Picha kutoka Kstar Rap Competition 2026, tarehe 18 Desemba 2026, Jijini Dodoma.',
-    date: '18 Desemba 2026'
+    date: '18 Desemba 2026',
+    /** Shown under any photo Kstar has not written its own caption for. */
+    generalCaption:
+      'Kstar Rap Competition 2026 · 18 Desemba 2026 · Hoteli ya Royal Ambassador (Nashera Hotel), Jijini Dodoma.'
   },
+
+  /** Hero slider on the home page — at most six frames. */
+  slider: [0, 3, 1, 2, 8, 5],
 
   countdown: {
     eyebrow: 'Event day',

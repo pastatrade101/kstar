@@ -371,6 +371,14 @@
     max-width: 1320px;
   }
 
+  /* Hero bands run the full width of the page, with the gutter growing with it. */
+  .container-wide {
+    width: 100%;
+    margin-inline: auto;
+    max-width: none;
+    padding-inline: clamp(1.25rem, 4vw, 5rem);
+  }
+
   .section {
     padding-block: 70px;
   }

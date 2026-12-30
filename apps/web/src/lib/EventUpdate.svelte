@@ -63,6 +63,7 @@
                 decoding="async"
                 class="update-img update-tile"
               />
+              <figcaption class="update-caption is-general">{e.recap.generalCaption}</figcaption>
             </figure>
           </Reveal>
         {/each}
@@ -97,6 +98,11 @@
      The row runs ragged at the bottom by design. */
   .update-tile {
     height: auto;
+  }
+
+  .update-caption.is-general {
+    font-size: 0.8125rem;
+    opacity: 0.75;
   }
 
   .update-caption {

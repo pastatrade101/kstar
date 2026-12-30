@@ -57,7 +57,7 @@
     scrolled ? 'header-solid backdrop-blur-xl' : 'on-dark'
   }`}
 >
-  <div class="container-k">
+  <div class="container-wide">
     <div
       class={`flex items-center justify-between gap-4 transition-all ${scrolled ? 'py-3' : 'py-5'}`}
     >

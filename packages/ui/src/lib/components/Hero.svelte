@@ -2,6 +2,7 @@
   import Button from './Button.svelte';
   import Counter from './Counter.svelte';
   import HeroArt from './HeroArt.svelte';
+  import HeroSlider from './HeroSlider.svelte';
   import Icon from './Icon.svelte';
   import Picture from './Picture.svelte';
   import type { Photo, PhotoName } from '@kstar/content';
@@ -18,7 +19,9 @@
     titleAccent = '',
     announcement = undefined,
     feature = undefined,
-    image = undefined
+    image = undefined,
+    slides = undefined,
+    slidesCaption = ''
   }: {
     eyebrow?: string;
     title?: string;
@@ -36,6 +39,15 @@
     feature?: { image: string; kicker: string; title: string; meta: string; href: string };
     /** A real photo served from /static, used instead of `photo`. */
     image?: { src: string; srcset?: string; alt: string; ratio?: string; position?: string };
+    slides?: {
+      src: string;
+      small?: string;
+      w?: number;
+      h?: number;
+      alt: string;
+      caption?: string;
+    }[];
+    slidesCaption?: string;
   } = $props();
 
   const split = $derived.by(() => {
@@ -64,9 +76,9 @@
     <span style="left:76%"></span>
   </div>
 
-  <div class="container-k relative">
+  <div class="container-wide relative">
     <div class="grid items-center gap-12 lg:grid-cols-12">
-      <div class={image ? 'lg:col-span-6' : 'lg:col-span-7'}>
+      <div class={image || slides?.length ? 'lg:col-span-6' : 'lg:col-span-7'}>
         {#if announcement}
           <a href={announcement.href} class="hero-announce mb-6">
             <span class="nav-highlight-dot"></span>
@@ -104,8 +116,17 @@
         {/if}
       </div>
 
-      <div class={image ? 'lg:col-span-6' : 'lg:col-span-5'}>
-        {#if photo || image}
+      <div class={image || slides?.length ? 'lg:col-span-6' : 'lg:col-span-5'}>
+        {#if slides?.length}
+          <div class="relative mx-auto w-full">
+            <span
+              class="pointer-events-none absolute left-1/2 top-1/2 w-[135%] -translate-x-1/2 -translate-y-1/2 opacity-40"
+            >
+              <HeroArt />
+            </span>
+            <HeroSlider {slides} fallbackCaption={slidesCaption} class="relative" />
+          </div>
+        {:else if photo || image}
           <div class={`relative mx-auto ${image ? 'max-w-xl' : 'max-w-md'}`}>
             <span
               class="pointer-events-none absolute left-1/2 top-1/2 w-[135%] -translate-x-1/2 -translate-y-1/2 opacity-60"

@@ -31,12 +31,8 @@
   secondary={home.hero.secondary}
   supportingLink={home.hero.supportingLink}
   stats={home.hero.stats}
-  image={{
-    src: rap.images.update[0].src,
-    srcset: `${rap.images.update[0].small} 800w, ${rap.images.update[0].src} 1400w`,
-    alt: rap.images.update[0].alt,
-    ratio: '4/3'
-  }}
+  slides={rap.slider.map((i) => rap.images.update[i])}
+  slidesCaption={rap.recap.generalCaption}
   titleAccent={home.hero.titleAccent}
   announcement={{ label: rap.spotlight.pill, short: rap.spotlight.pillShort, href: rap.href }}
   feature={{

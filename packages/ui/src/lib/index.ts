@@ -6,6 +6,7 @@ export { default as Field } from './components/Field.svelte';
 export { default as Footer } from './components/Footer.svelte';
 export { default as Header } from './components/Header.svelte';
 export { default as Hero } from './components/Hero.svelte';
+export { default as HeroSlider } from './components/HeroSlider.svelte';
 export { default as HeroArt } from './components/HeroArt.svelte';
 export { default as Icon } from './components/Icon.svelte';
 export { default as ListCheck } from './components/ListCheck.svelte';
